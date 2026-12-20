@@ -136,14 +136,15 @@ body.present { grid-template-columns: 1fr; }
 }
 @media (max-height: 820px) and (min-width: 901px) { main { gap: 7px; padding: 10px 16px 8px; } h1 { font-size: 30px; } .controls { padding: 7px 10px; gap: 6px 16px; } .ctl { gap: 3px; } .stat { padding: 4px 10px; } .stat .v { font-size: 22px; } .stat .k { font-size: 12px; } .card { padding: 6px 10px; } .card h2 { font-size: 14px; margin-bottom: 3px; } .legend { font-size: 13px; margin-bottom: 3px; } .src { font-size: 11.5px; } canvas.short { height: 110px; } .btn { padding: 4px 9px; font-size: 13px; } input[type=range] { width: 150px; } .ctl { min-width: 120px; } body { grid-template-columns: 210px 1fr; } nav a { font-size: 13.5px; padding: 6px 8px; } }
 .desk-only { display: none; }
-@media (max-width: 760px) {
-  .desk-only { display: flex; position: fixed; inset: 0; z-index: 200; background: var(--bg); align-items: center; justify-content: center; padding: 28px; text-align: center; }
-  .desk-only .box { max-width: 340px; }
-  .desk-only .ico { width: 64px; height: 44px; margin: 0 auto 18px; border: 3px solid var(--accent); border-radius: 6px; position: relative; }
-  .desk-only .ico::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 30px; height: 3px; margin-left: -15px; background: var(--accent); }
-  .desk-only h2 { font-size: 24px; font-weight: 800; margin: 0 0 10px; color: var(--ink); }
-  .desk-only p { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0; }
-  body > nav, body > main, body > .gate { display: none !important; }
+@media (max-width: 1023px) {
+  .desk-only { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 200; overflow: auto; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--ink); background: radial-gradient(ellipse at 30% 0%, #1a1a1f 0%, #0e0e10 50%, #08080a 100%); }
+  .desk-only .crest { display: block; height: 72px; width: auto; margin: 0 auto 16px; }
+  .desk-only .title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  .desk-only .sub { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; }
+  .desk-only .card { margin-top: 24px; padding: 18px; width: 100%; max-width: 360px; box-sizing: border-box; background: rgba(0, 255, 136, 0.06); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.18), 0 8px 28px rgba(0, 0, 0, 0.6); }
+  .desk-only .label { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; margin-bottom: 8px; }
+  .desk-only p { font-size: 15px; line-height: 1.55; color: #c9c9c9; margin: 0; }
+  body > *:not(.desk-only):not(script):not(style) { display: none !important; }
   body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
@@ -168,10 +169,12 @@ body.present { grid-template-columns: 1fr; }
   </div>
 </div>
 <div class="desk-only" role="note">
-  <div class="box">
-    <div class="ico" aria-hidden="true"></div>
-    <h2>Open this on a computer</h2>
-    <p>The Monitoring Visualizer is built for desktop screens. Visit this page on a laptop or desktop computer to explore all nine demos.</p>
+  <img class="crest" src="assets/crest-on-dark.svg" alt="Audio University">
+  <div class="title">Monitoring Visualizer</div>
+  <div class="sub">Audio University</div>
+  <div class="card">
+    <div class="label">DESKTOP ONLY</div>
+    <p>The Monitoring Visualizer doesn't work on mobile, because its charts and controls need a bigger screen. Come back on a desktop or laptop. Already on a computer? Make this window bigger and the visualizer will load.</p>
   </div>
 </div>
 <script>
@@ -1247,7 +1250,7 @@ function mobileLayout() {
   new MutationObserver(update).observe(box, { subtree: true, attributes: true, attributeFilter: ["style"] });
 }
 let mqLast = MQ.matches;
-const DESK_ONLY = window.matchMedia("(max-width: 760px)");
+const DESK_ONLY = window.matchMedia("(max-width: 1023px)");
 let dqLast = DESK_ONLY.matches;
 window.addEventListener("resize", () => {
   if (DESK_ONLY.matches !== dqLast) { dqLast = DESK_ONLY.matches; mqLast = MQ.matches; show(); return; }
