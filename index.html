@@ -1252,8 +1252,12 @@ function mobileLayout() {
 let mqLast = MQ.matches;
 const DESK_ONLY = window.matchMedia("(max-width: 1023px)");
 let dqLast = DESK_ONLY.matches;
+function deskCheck() { if (DESK_ONLY.matches !== dqLast) { dqLast = DESK_ONLY.matches; mqLast = MQ.matches; show(); return true; } return false; }
+/* Circle can load this page in a narrow frame and widen it without a resize event, so also listen for the media query change and check again on load. */
+if (DESK_ONLY.addEventListener) DESK_ONLY.addEventListener("change", deskCheck); else if (DESK_ONLY.addListener) DESK_ONLY.addListener(deskCheck);
+window.addEventListener("load", deskCheck);
 window.addEventListener("resize", () => {
-  if (DESK_ONLY.matches !== dqLast) { dqLast = DESK_ONLY.matches; mqLast = MQ.matches; show(); return; }
+  if (deskCheck()) return;
   if (MQ.matches !== mqLast) { mqLast = MQ.matches; show(); }
 });
 function show() {
