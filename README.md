@@ -28,7 +28,7 @@ Same three-link pattern as the Troubleshooting Lab:
 | Cold | `?v=N` | Circle page `/monitoring-visualizer-sign-up`, YouTube descriptions, any public link | First demo free; opening a second asks for first name and email |
 | Members | `?tier=member&v=N` | Available if a members-only page is ever needed | Never shown |
 
-The gate posts to the Kit form in `KIT_FORM_ID` (index.html) and remembers the visitor in `localStorage` (`mv_subscribed`), so returning visitors are not asked again. It is friction for a lead magnet, not access control: the GitHub URL and the opted-in link both bypass it. With `KIT_FORM_ID` blank the gate still works but nothing reaches Kit.
+The gate posts to the Kit form in `KIT_FORM_ID` (index.html) and remembers the visitor in `localStorage` (`mv_subscribed`), so returning visitors are not asked again. It is friction for a lead magnet, not access control: the GitHub URL and the opted-in link both bypass it. With `KIT_FORM_ID` blank the gate still works but nothing reaches Kit. Kit answers 200 even when it holds a sign-up for its security check, so `submitToKit` reads the status: a held visitor sees Kit's check in the box, and the tool opens once they pass it. If Kit can't be reached, or its check page never loads, the visitor gets in.
 
 ## Circle embed
 
